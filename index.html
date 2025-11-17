@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viaja Más Fácil - Tu agencia de viajes de confianza en Colombia</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header y carrito */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo span {
+            color: #3498db;
+        }
+
+        .cart-container {
+            position: relative;
+        }
+
+        .cart-icon {
+            font-size: 24px;
+            color: #3498db;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .cart-dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            width: 350px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            padding: 15px;
+            display: none;
+            z-index: 1001;
+        }
+
+        .cart-dropdown.active {
+            display: block;
+        }
+
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+        }
+
+        .cart-item-price {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Navegación */
+        nav {
+            background-color: #2c3e50;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background-color: #3498db;
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Secciones */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Filtros de paquetes */
+        .package-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: #ecf0f1;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+
+        /* Paquetes */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .package-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .package-info {
+            padding: 20px;
+        }
+
+        .package-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .package-info p {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+
+        .package-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .package-original-price {
+            font-size: 18px;
+            color: #95a5a6;
+            text-decoration: line-through;
+            margin-right: 10px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #3498db;
+        }
+
+        /* Servicios adicionales */
+        .services {
+            background-color: #ecf0f1;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        /* Destinos */
+        .destinations {
+            background-color: #ecf0f1;
+        }
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .destination-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .destination-card:hover .destination-img {
+            transform: scale(1.1);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+        }
+
+        .destination-overlay h3 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        /* Testimonios */
+        .testimonials {
+            background-color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .author-info p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        /* Contacto */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-detail i {
+            font-size: 20px;
+            color: #3498db;
+            margin-right: 15px;
+            width: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 12px 30px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #3498db;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+
+        /* Ticket de compra */
+        .ticket-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ticket-modal.active {
+            display: flex;
+        }
+
+        .ticket {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .ticket-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .ticket-header h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .ticket-details {
+            margin-bottom: 20px;
+        }
+
+        .ticket-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .ticket-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #2c3e50;
+        }
+
+        .close-ticket {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .cart-dropdown {
+                width: 280px;
+                right: -50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con carrito -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">Viaja <span>Más Fácil</span></div>
+                <div class="cart-container">
+                    <div class="cart-icon">
+                        🛒
+                        <span class="cart-count">0</span>
+                    </div>
+                    <div class="cart-dropdown">
+                        <div class="cart-items">
+                            <!-- Los productos se añadirán aquí dinámicamente -->
+                        </div>
+                        <div class="cart-total">
+                            <span>Total:</span>
+                            <span class="total-amount">$0</span>
+                        </div>
+                        <button class="checkout-btn">Finalizar Compra</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#paquetes">Paquetes</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Descubre el mundo con Viaja Más Fácil</h1>
+            <p>Los mejores destinos y paquetes vacacionales para ti y tu familia en Colombia y el mundo</p>
+            <a href="#paquetes" class="btn">Ver Paquetes</a>
+        </div>
+    </section>
+
+    <!-- Sección Paquetes -->
+    <section id="paquetes" class="packages-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Paquetes</h2>
+                <p>Selecciona el paquete perfecto para tus próximas vacaciones</p>
+            </div>
+            
+            <div class="package-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="romantico">Románticos</button>
+                <button class="filter-btn" data-filter="familiar">Familiares</button>
+                <button class="filter-btn" data-filter="aventura">Aventura</button>
+                <button class="filter-btn" data-filter="nacional">Nacionales</button>
+                <button class="filter-btn" data-filter="oferta">Ofertas</button>
+            </div>
+            
+            <div class="packages">
+                <!-- Paquete 1 -->
+                <div class="package-card" data-category="romantico oferta">
+                    <div class="package-badge">Oferta</div>
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Paquete Romántico" class="package-img">
+                    <div class="package-info">
+                        <h3>Paquete Romántico Cartagena</h3>
+                        <p>Disfruta de una escapada perfecta para parejas en la hermosa Cartagena con cena romántica y spa.</p>
+                        <div class="package-price">
+                            <span class="package-original-price">$4,500,000</span>
+                            $3,800,000
+                        </div>
+                        <button class="add-to-cart" data-id="1" data-name="Paquete Romántico Cartagena" data-price="3800000">Añadir al Carrito</button>
+                    </div>
+                </div>
+                <!-- Paquete 2 -->
+                <div class="package-card" data-category="familiar">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Paquete Familiar" class="package-img">
+                    <div class="package-info">
+                        <h3>Paquete Familiar San Andrés</h3>
+                        <p>Vacaciones para toda la familia con actividades para niños y adultos en las playas de San Andrés.</p>
+                        <div class="package-price">$6,200,000</div>
+                        <button class="add-to-cart" data-id="2" data-name="Paquete Familiar San Andrés" data-price="6200000">Añadir al Carrito</button>
+                    </div>
+                </div>
+                <!-- Paquete 3 -->
+                <div class="package-card" data-category="aventura nacional">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Paquete Aventura" class="package-img">
+                    <div class="package-info">
+                        <h3>Paquete Aventura Sierra Nevada</h3>
+                        <p>Para los amantes de la adrenalina, trekking y actividades extremas en la Sierra Nevada de Santa Marta.</p>
+                        <div class="package-price">$2,500,000</div>
+                        <button class="add-to-cart" data-id="3" data-name="Paquete Aventura Sierra Nevada" data-price="2500000">Añadir al Carrito</button>
+                    </div>
+                </div>
+                <!-- Paquete 4 -->
+                <div class="package-card" data-category="nacional oferta">
+                    <div class="package-badge">Oferta</div>
+                    <img src="https://images.unsplash.com/photo-1583531172005-8141915bad5f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Paquete Eje Cafetero" class="package-img">
+                    <div class="package-info">
+                        <h3>Paquete Eje Cafetero</h3>
+                        <p>Descubre la cultura cafetera colombiana con visitas a fincas y paisajes increíbles en el Eje Cafetero.</p>
+                        <div class="package-price">
+                            <span class="package-original-price">$1,800,000</span>
+                            $1,500,000
+                        </div>
+                        <button class="add-to-cart" data-id="4" data-name="Paquete Eje Cafetero" data-price="1500000">Añadir al Carrito</button>
+                    </div>
+                </div>
+                <!-- Paquete 5 -->
+                <div class="package-card" data-category="romantico">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Paquete Romántico Villa de Leyva" class="package-img">
+                    <div class="package-info">
+                        <h3>Paquete Romántico Villa de Leyva</h3>
+                        <p>Escapada romántica al pueblo patrimonio con alojamiento en hotel boutique y cena gourmet.</p>
+                        <div class="package-price">$2,200,000</div>
+                        <button class="add-to-cart" data-id="5" data-name="Paquete Romántico Villa de Leyva" data-price="2200000">Añadir al Carrito</button>
+                    </div>
+                </div>
+                <!-- Paquete 6 -->
+                <div class="package-card" data-category="aventura">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Paquete Aventura Amazonas" class="package-img">
+                    <div class="package-info">
+                        <h3>Paquete Aventura Amazonas</h3>
+                        <p>Explora la selva amazónica con guías expertos, avistamiento de fauna y experiencias culturales.</p>
+                        <div class="package-price">$3,800,000</div>
+                        <button class="add-to-cart" data-id="6" data-name="Paquete Aventura Amazonas" data-price="3800000">Añadir al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Servicios Adicionales</h2>
+                <p>Complementa tu viaje con nuestros servicios especializados</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✈️</div>
+                    <h3>Vuelos Nacionales e Internacionales</h3>
+                    <p>Reserva tus vuelos con las mejores aerolíneas al mejor precio garantizado.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏨</div>
+                    <h3>Reserva de Hoteles</h3>
+                    <p>Encuentra el alojamiento perfecto para tu viaje, desde económicos hasta lujosos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚗</div>
+                    <h3>Alquiler de Vehículos</h3>
+                    <p>Movilízate con libertad alquilando un vehículo en tu destino.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Seguros de Viaje</h3>
+                    <p>Viaja con tranquilidad con nuestros seguros de viaje completos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🗺️</div>
+                    <h3>Tours y Excursiones</h3>
+                    <p>Descubre cada destino con nuestros tours guiados por expertos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎫</div>
+                    <h3>Entradas a Atracciones</h3>
+                    <p>Consigue entradas para los principales sitios turísticos sin filas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Destinos -->
+    <section id="destinos" class="destinations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Destinos Populares</h2>
+                <p>Descubre los lugares más increíbles que tenemos para ti</p>
+            </div>
+            <div class="destination-grid">
+                <!-- Destino 1 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1536152470836-b943b246224c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="París" class="destination-img">
+                    <div class="destination-overlay">
+                        <h3>París, Francia</h3>
+                        <p>La ciudad del amor</p>
+                    </div>
+                </div>
+                <!-- Destino 2 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tokio" class="destination-img">
+                    <div class="destination-overlay">
+                        <h3>Tokio, Japón</h3>
+                        <p>Fusión de tradición y modernidad</p>
+                    </div>
+                </div>
+                <!-- Destino 3 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Nueva York" class="destination-img">
+                    <div class="destination-overlay">
+                        <h3>Nueva York, USA</h3>
+                        <p>La ciudad que nunca duerme</p>
+                    </div>
+                </div>
+                <!-- Destino 4 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Bali" class="destination-img">
+                    <div class="destination-overlay">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Paraíso tropical</p>
+                    </div>
+                </div>
+                <!-- Destino 5 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1583531172005-8141915b5b79?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cartagena" class="destination-img">
+                    <div class="destination-overlay">
+                        <h3>Cartagena, Colombia</h3>
+                        <p>Ciudad amurallada y playas</p>
+                    </div>
+                </div>
+                <!-- Destino 6 -->
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1598970605070-1d4e94b4fb37?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="San Andrés" class="destination-img">
+                    <div class="destination-overlay">
+                        <h3>San Andrés, Colombia</h3>
+                        <p>Isla paradisíaca del Caribe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Testimonios -->
+    <section id="testimonios" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Testimonios de Clientes</h2>
+                <p>Descubre lo que nuestros clientes dicen sobre nosotros</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Viaje con mi familia a San Andrés y todo fue perfecto. El hotel, las actividades, todo superó nuestras expectativas. Definitivamente volveremos a viajar con Viaja Más Fácil."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Cliente" class="author-avatar">
+                        <div class="author-info">
+                            <h4>María González</h4>
+                            <p>Bogotá, Colombia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "El paquete romántico a Cartagena fue increíble. Todo estaba perfectamente organizado y el servicio fue excepcional. Mi esposa y yo tuvimos una experiencia inolvidable."
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Cliente" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Carlos Rodríguez</h4>
+                            <p>Medellín, Colombia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Como amante de la aventura, el paquete a la Sierra Nevada fue todo lo que esperaba y más. Los guías eran expertos y las actividades muy bien organizadas. ¡Volveré pronto!"
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Cliente" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Ana Martínez</h4>
+                            <p>Cali, Colombia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contacto</h2>
+                <p>¿Tienes alguna pregunta? No dudes en contactarnos</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i>📍</i>
+                            <span>Calle 123 #45-67, Bogotá, Colombia</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i>📞</i>
+                            <span>+57 1 234 5678</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i>📧</i>
+                            <span>info@viajamásfacil.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Nombre" required>
+                        <input type="email" placeholder="Correo electrónico" required>
+                        <input type="text" placeholder="Asunto" required>
+                        <textarea placeholder="Mensaje" required></textarea>
+                        <button type="submit" class="submit-btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Viaja Más Fácil</h3>
+                    <p>Tu agencia de viajes de confianza en Colombia. Ofrecemos los mejores paquetes y servicios para que vivas experiencias inolvidables.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#paquetes">Paquetes</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#destinos">Destinos</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Servicios</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Vuelos</a></li>
+                        <li><a href="#">Hoteles</a></li>
+                        <li><a href="#">Alquiler de Vehículos</a></li>
+                        <li><a href="#">Seguros de Viaje</a></li>
+                        <li><a href="#">Tours y Excursiones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li>📍 Calle 123 #45-67, Bogotá</li>
+                        <li>📞 +57 1 234 5678</li>
+                        <li>📧 info@viajamásfacil.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Viaja Más Fácil. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Ticket de compra -->
+    <div class="ticket-modal">
+        <div class="ticket">
+            <button class="close-ticket">×</button>
+            <div class="ticket-header">
+                <h2>¡Compra Exitosa!</h2>
+                <p>Gracias por tu compra en Viaja Más Fácil</p>
+            </div>
+            <div class="ticket-details">
+                <div class="ticket-item">
+                    <span>Producto</span>
+                    <span>Precio</span>
+                </div>
+                <!-- Los productos comprados se añadirán aquí -->
+            </div>
+            <div class="ticket-total">
+                <span>Total:</span>
+                <span class="ticket-total-amount">$0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let cart = [];
+        let total = 0;
+
+        // Funciones del carrito
+        function updateCart() {
+            const cartItems = document.querySelector('.cart-items');
+            const cartCount = document.querySelector('.cart-count');
+            const totalAmount = document.querySelector('.total-amount');
+            
+            // Limpiar el carrito
+            cartItems.innerHTML = '';
+            
+            // Actualizar contador
+            cartCount.textContent = cart.length;
+            
+            // Actualizar items del carrito
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                    </div>
+                    <div class="cart-item-price">$${formatPrice(item.price)}</div>
+                    <button class="remove-item" data-id="${item.id}">×</button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Calcular y actualizar total
+            total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalAmount.textContent = `$${formatPrice(total)}`;
+            
+            // Agregar event listeners a los botones de eliminar
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', removeFromCart);
+            });
+        }
+
+        function addToCart(event) {
+            const button = event.target;
+            const id = button.getAttribute('data-id');
+            const name = button.getAttribute('data-name');
+            const price = parseInt(button.getAttribute('data-price'));
+            
+            // Verificar si el producto ya está en el carrito
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                // Si ya existe, aumentar cantidad (podrías implementar esto si quieres)
+                alert('Este producto ya está en tu carrito');
+            } else {
+                // Agregar nuevo producto al carrito
+                cart.push({ id, name, price });
+                updateCart();
+                
+                // Mostrar mensaje de confirmación
+                alert(`${name} ha sido añadido al carrito`);
+            }
+        }
+
+        function removeFromCart(event) {
+            const button = event.target;
+            const id = button.getAttribute('data-id');
+            
+            // Eliminar producto del carrito
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function formatPrice(price) {
+            // Formatear precio con separadores de miles
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        // Funciones de filtros
+        function filterPackages(event) {
+            const filter = event.target.getAttribute('data-filter');
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filtrar paquetes
+            document.querySelectorAll('.package-card').forEach(card => {
+                const categories = card.getAttribute('data-category').split(' ');
+                
+                if (filter === 'all' || categories.includes(filter)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Funciones del modal de ticket
+        function showTicket() {
+            const ticketModal = document.querySelector('.ticket-modal');
+            const ticketDetails = document.querySelector('.ticket-details');
+            const ticketTotal = document.querySelector('.ticket-total-amount');
+            
+            // Limpiar detalles del ticket
+            ticketDetails.innerHTML = `
+                <div class="ticket-item">
+                    <span>Producto</span>
+                    <span>Precio</span>
+                </div>
+            `;
+            
+            // Agregar productos al ticket
+            cart.forEach(item => {
+                const ticketItem = document.createElement('div');
+                ticketItem.className = 'ticket-item';
+                ticketItem.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>$${formatPrice(item.price)}</span>
+                `;
+                ticketDetails.appendChild(ticketItem);
+            });
+            
+            // Actualizar total del ticket
+            ticketTotal.textContent = `$${formatPrice(total)}`;
+            
+            // Mostrar modal
+            ticketModal.classList.add('active');
+            
+            // Vaciar carrito
+            cart = [];
+            updateCart();
+        }
+
+        function closeTicket() {
+            document.querySelector('.ticket-modal').classList.remove('active');
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            // Agregar event listeners a los botones de añadir al carrito
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', addToCart);
+            });
+            
+            // Agregar event listeners a los filtros
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', filterPackages);
+            });
+            
+            // Mostrar/ocultar carrito
+            document.querySelector('.cart-icon').addEventListener('click', function() {
+                document.querySelector('.cart-dropdown').classList.toggle('active');
+            });
+            
+            // Finalizar compra
+            document.querySelector('.checkout-btn').addEventListener('click', function() {
+                if (cart.length === 0) {
+                    alert('Tu carrito está vacío');
+                } else {
+                    showTicket();
+                }
+            });
+            
+            // Cerrar ticket
+            document.querySelector('.close-ticket').addEventListener('click', closeTicket);
+            
+            // Cerrar carrito al hacer clic fuera de él
+            document.addEventListener('click', function(event) {
+                const cartContainer = document.querySelector('.cart-container');
+                if (!cartContainer.contains(event.target)) {
+                    document.querySelector('.cart-dropdown').classList.remove('active');
+                }
+            });
+            
+            // Envío del formulario de contacto
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
